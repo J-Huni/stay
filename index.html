@@ -95,7 +95,7 @@ function toast(msg) {
 function card(s) {
   const links = (s.links || []).filter((l) => isReal(l.url));
   const acts = links.map((l, i) =>
-    `<a class="act ${i ? "alt" : "book"}" href="${esc(l.url)}" target="_blank" rel="sponsored noopener">${i ? "" : BED}${esc(BTN[l.label] || "숙소 예약하기")}</a>`
+    `<a class="act ${i ? "alt" : "book"}" href="${esc(l.url)}" target="_blank" rel="sponsored noopener">${i ? "" : BED}${esc(BTN[l.label] || (s.type === "activity" ? "예약하기" : "숙소 예약하기"))}</a>`
   ).join("") + (s.video ? `<a class="act vid" href="${esc(s.video)}" target="_blank" rel="noopener">${PLAY}영상 보러가기</a>` : "");
   return `<article class="item" id="n${s.no}">
     <div class="card">
