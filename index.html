@@ -2,245 +2,172 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>국내인데 해외각 · 숙소 모아보기</title>
-<meta name="description" content="쇼츠에 나온 '해외 같은 국내 숙소'를 번호로 찾아보세요.">
-<meta property="og:title" content="국내인데 해외각 · 숙소 모아보기">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>국내인데 해외각 숙소 모아보기 | 해외 같은 국내 숙소</title>
+<meta name="description" content="쇼츠에 나온 '해외 같은 국내 숙소'를 한곳에 모았어요. 영상 끝 번호로 바로 찾아보세요.">
+<meta property="og:title" content="국내인데 해외각 숙소 모아보기">
 <meta property="og:description" content="비행기 안 타도 해외 온 기분, 영상 속 숙소를 번호로 찾아보세요.">
-<meta property="og:image" content="profile.png">
+<meta property="og:image" content="https://haewoegak.site/profile.png">
 <link rel="icon" href="profile.png">
-<link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<style>
-  :root {
-    --coral: #ff7a59;
-    --peach: #ffc478;
-    --sun: #ffecaa;
-    --sea: #20b2aa;
-    --deep: #0e788c;
-    --ink: #182440;
-    --muted: #5b6478;
-    --card: #ffffff;
-    --line: #ece7e1;
-    --bg: #fff8f1;
-  }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; }
-  body {
-    font-family: Pretendard, -apple-system, "Malgun Gothic", sans-serif;
-    color: var(--ink);
-    background: var(--bg);
-    -webkit-font-smoothing: antialiased;
-  }
-  a { color: inherit; text-decoration: none; }
-
-  .notice {
-    position: sticky; top: 0; z-index: 10;
-    background: var(--ink); color: #fff;
-    font-size: 12px; line-height: 1.4; text-align: center;
-    padding: 8px 16px;
-  }
-
-  .hero {
-    background: linear-gradient(180deg, var(--coral) 0%, var(--peach) 62%, var(--sea) 62%, var(--deep) 100%);
-    padding: 28px 16px 22px;
-    text-align: center;
-    color: #fff;
-  }
-  .hero img {
-    width: 96px; height: 96px; border-radius: 50%;
-    border: 4px solid #fff; box-shadow: 0 6px 18px rgba(24,36,64,.25);
-  }
-  .hero h1 { margin: 12px 0 6px; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; text-shadow: 0 1px 2px rgba(0,0,0,.15); }
-  .hero p { margin: 2px 0; font-size: 14px; font-weight: 600; text-shadow: 0 1px 2px rgba(0,0,0,.18); }
-
-  .wrap { max-width: 520px; margin: 0 auto; padding: 0 16px 48px; }
-
-  .search {
-    margin: -20px 0 8px; position: relative;
-  }
-  .search input {
-    width: 100%; font: inherit; font-size: 15px;
-    padding: 14px 16px 14px 44px;
-    border: 0; border-radius: 16px; background: var(--card);
-    box-shadow: 0 8px 24px rgba(24,36,64,.12);
-    outline: none;
-  }
-  .search input:focus { box-shadow: 0 0 0 3px var(--peach), 0 8px 24px rgba(24,36,64,.12); }
-  .search svg { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; color: var(--muted); }
-  .hint { text-align: center; font-size: 12px; color: var(--muted); margin: 6px 0 16px; }
-
-  .coupon {
-    display: flex; align-items: center; gap: 12px;
-    background: linear-gradient(90deg, #fff1e4, #fff);
-    border: 1px dashed var(--coral); border-radius: 14px;
-    padding: 12px 14px; margin-bottom: 16px; font-weight: 700; font-size: 14px;
-  }
-  .coupon b { color: var(--coral); }
-  .coupon span:last-child { margin-left: auto; color: var(--muted); }
-
-  .chips { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 12px; scrollbar-width: none; }
-  .chips::-webkit-scrollbar { display: none; }
-  .chip {
-    flex: none; font: inherit; font-size: 13px; font-weight: 700;
-    border: 1px solid var(--line); background: var(--card); color: var(--ink);
-    border-radius: 999px; padding: 8px 12px; cursor: pointer;
-  }
-  .chip small { color: var(--muted); font-weight: 600; margin-left: 2px; }
-  .chip[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
-  .chip[aria-pressed="true"] small { color: var(--peach); }
-
-  .count { font-size: 13px; color: var(--muted); margin: 4px 2px 10px; }
-
-  .card {
-    background: var(--card); border-radius: 18px;
-    box-shadow: 0 2px 10px rgba(24,36,64,.06);
-    padding: 14px; margin-bottom: 12px;
-    scroll-margin-top: 48px;
-    transition: box-shadow .3s;
-  }
-  .card.hit { box-shadow: 0 0 0 3px var(--coral), 0 8px 24px rgba(255,122,89,.25); }
-  .top { display: flex; gap: 12px; }
-  .thumb {
-    flex: none; width: 76px; height: 76px; border-radius: 12px; object-fit: cover;
-    background: linear-gradient(160deg, var(--peach), var(--sea));
-    display: grid; place-items: center; font-size: 28px;
-  }
-  .meta { min-width: 0; }
-  .title { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; }
-  .no { color: var(--coral); }
-  .new {
-    display: inline-block; vertical-align: 2px; margin-left: 4px;
-    font-size: 10px; font-weight: 800; color: #fff; background: var(--coral);
-    border-radius: 6px; padding: 2px 5px;
-  }
-  .sub { font-size: 13px; color: var(--muted); margin-top: 3px; }
-  .feel { display: inline-block; font-size: 12px; font-weight: 700; color: var(--deep); background: #e3f6f4; border-radius: 6px; padding: 2px 6px; margin-top: 6px; }
-  .price { font-size: 13px; color: var(--ink); margin-top: 6px; }
-  .btns { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
-  .btn {
-    flex: 1 1 0; min-width: 0; text-align: center;
-    font-size: 14px; font-weight: 800; padding: 11px 8px; border-radius: 12px;
-    background: var(--ink); color: #fff;
-  }
-  .btn.alt { background: #fff1e4; color: var(--coral); }
-  .btn.video { background: #fff; color: var(--ink); border: 1px solid var(--line); }
-
-  .empty { text-align: center; color: var(--muted); padding: 40px 0; font-size: 14px; }
-  footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 28px; line-height: 1.6; }
-  footer a { text-decoration: underline; }
-</style>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
-<div class="notice">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>숙소 예약 링크는 세시간전 제휴 링크로, 예약 시 일정 수수료를 받을 수 있어요.</div>
-
-<header class="hero">
-  <img src="profile.png" alt="국내인데 해외각">
-  <h1>국내인데 해외각 숙소 모아보기</h1>
-  <p>✈️ 비행기 안 타도 해외 온 기분</p>
-  <p>🔢 영상 끝 번호로 바로 찾아보세요</p>
-</header>
+<div class="backdrop" aria-hidden="true"></div>
+<div class="bar">이 페이지의 숙소 링크는 세시간전·쿠팡 등 제휴 링크입니다. 링크로 예약하면 국내인데 해외각이 일정액의 수수료를 받습니다.</div>
 
 <main class="wrap">
+  <div class="topbtns">
+    <button class="round" id="copy" aria-label="링크 복사">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg>
+    </button>
+    <button class="round" id="share" aria-label="공유하기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="m8.3 10.8 7.4-4.4M8.3 13.2l7.4 4.4"/></svg>
+    </button>
+  </div>
+
+  <section class="hero">
+    <img class="avatar" src="profile.png" alt="국내인데 해외각">
+    <h1>국내인데 해외각 숙소 모아보기</h1>
+    <div class="intro">
+      <p>📍 쇼츠에 나온 숙소를 한곳에 모았어요</p>
+      <p>✈️ 료칸, 풀빌라, 오션뷰, 이국적인 독채</p>
+      <p>✨ 영상 끝 번호로 바로 찾아보세요</p>
+    </div>
+  </section>
+
   <label class="search">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-    <input id="q" type="search" inputmode="search" placeholder="번호·지역·키워드 (예: 3, 남해, 온천)" aria-label="숙소 검색">
+    <input id="q" type="search" inputmode="search" placeholder="번호나 지역, 키워드 (예: 1, 남해, 온천)" aria-label="숙소 검색">
   </label>
-  <p class="hint">👆 영상에 나온 번호를 입력해 보세요</p>
+  <p class="hint">👆 키워드나 번호로 검색할 수 있어요 👆</p>
 
-  <div id="coupons"></div>
+  <a class="tile" href="https://www.youtube.com/@haewoegak" target="_blank" rel="noopener">
+    <span class="ic" style="background:#ffe1df;color:#d93025"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9.2 5 2.8-5 2.8z" fill="currentColor"/></svg></span>
+    <b>국내인데 해외각 유튜브 채널</b>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg>
+  </a>
+  <div id="extra"></div>
+
   <nav class="chips" id="chips" aria-label="어느 나라 느낌"></nav>
-  <p class="count" id="count"></p>
+
+  <div class="toolbar">
+    <select id="sort" aria-label="정렬"><option value="new">최신순</option><option value="old">번호순</option></select>
+    <div class="seg" role="group" aria-label="보기 방식">
+      <button id="vList" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>게시글</button>
+      <button id="vAlbum" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>앨범</button>
+    </div>
+  </div>
+
   <section id="list"></section>
 
+  <p class="coupang">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
   <footer>
     가격은 영상 제작 시점 기준이며 날짜·옵션에 따라 달라질 수 있어요.<br>
-    예약 전 반드시 예약처에서 최신 가격과 조건을 확인해 주세요.<br>
-    <a href="https://www.youtube.com/@haewoegak" target="_blank" rel="noopener">국내인데 해외각 유튜브</a>
+    예약 전 예약처에서 최신 가격과 조건을 꼭 확인해 주세요.
   </footer>
 </main>
+
+<a class="fab" href="https://www.youtube.com/@haewoegak" target="_blank" rel="noopener" aria-label="유튜브 채널">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9.2 5 2.8-5 2.8z" fill="currentColor"/></svg>
+</a>
+<div class="toast" id="toast"></div>
 
 <script>
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const FEEL_ICON = { 일본: "♨️", 발리: "🌴", 스위스: "🏔️", 유럽: "🏰", 몰디브: "🏝️", 그리스: "🤍", 북유럽: "🌲", 동남아: "🌺", 미국: "🏜️" };
+const FEEL_ICON = { 일본: "♨️", 발리: "🌴", 태국: "🌺", 스위스: "🏔️", 유럽: "🏰", 몰디브: "🏝️", 그리스: "🤍", 북유럽: "🌲", 동남아: "🌺", 미국: "🏜️" };
 const BTN = { 쿠팡: "쿠팡에서 보기" };   // affiliate brand names stay out of visible titles/buttons
+const BED = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.6"/></svg>';
+const PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10-6.5z"/></svg>';
 let DATA = { stays: [], coupons: [] };
-let feel = "전체";
+let feel = "전체", view = "list";
 
-function isNew(d) {
-  return d && (Date.now() - new Date(d + "T00:00:00+09:00")) / 864e5 < 7;
+const isReal = (u) => /^https?:\/\//.test(u || "");
+const isNew = (d) => d && (Date.now() - new Date(d + "T00:00:00+09:00")) / 864e5 < 7;
+const thumb = (s, cls) => s.image ? `<img class="${cls}" src="${esc(s.image)}" alt="" loading="lazy">` : `<div class="${cls}" aria-hidden="true">${FEEL_ICON[s.feel] || "🧳"}</div>`;
+
+function toast(msg) {
+  const t = $("#toast"); t.textContent = msg; t.classList.add("on");
+  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("on"), 1600);
 }
 
 function card(s) {
-  const links = (s.links || []).filter((l) => /^https?:\/\//.test(l.url || "")).map((l, i) =>
-    `<a class="btn${i ? " alt" : ""}" href="${esc(l.url)}" target="_blank" rel="sponsored noopener" data-no="${s.no}" data-dest="${esc(l.label)}">${esc(BTN[l.label] || "숙소 예약하기")}</a>`
-  ).join("");
-  const video = s.video ? `<a class="btn video" href="${esc(s.video)}" target="_blank" rel="noopener">▶ 영상</a>` : "";
-  const thumb = s.image
-    ? `<img class="thumb" src="${esc(s.image)}" alt="" loading="lazy">`
-    : `<div class="thumb" aria-hidden="true">${FEEL_ICON[s.feel] || "🧳"}</div>`;
-  return `<article class="card" id="n${s.no}">
-    <div class="top">${thumb}
-      <div class="meta">
-        <div class="title"><span class="no">[${s.no}]</span> ${esc(s.hook)}${isNew(s.added) ? '<span class="new">NEW</span>' : ""}</div>
-        <div class="sub">${esc(s.name)} · ${esc(s.region)}</div>
-        ${s.feel ? `<span class="feel">${FEEL_ICON[s.feel] || "✈️"} ${esc(s.feel)} 느낌</span>` : ""}
-        ${s.price ? `<div class="price">${esc(s.price)}</div>` : ""}
+  const links = (s.links || []).filter((l) => isReal(l.url));
+  const acts = links.map((l, i) =>
+    `<a class="act ${i ? "alt" : "book"}" href="${esc(l.url)}" target="_blank" rel="sponsored noopener">${i ? "" : BED}${esc(BTN[l.label] || "숙소 예약하기")}</a>`
+  ).join("") + (s.video ? `<a class="act vid" href="${esc(s.video)}" target="_blank" rel="noopener">${PLAY}영상 보러가기</a>` : "");
+  return `<article class="item" id="n${s.no}">
+    <div class="card">
+      <div class="top">${thumb(s, "thumb")}
+        <div class="meta">
+          <div class="title"><span class="t">[${s.no}] ${esc(s.hook)}</span>${isNew(s.added) ? '<span class="new">NEW</span>' : ""}</div>
+          <div class="sub">${esc(s.name)}, ${esc(s.region)}</div>
+          ${s.price ? `<div class="price">${esc(s.price)}</div>` : ""}
+        </div>
       </div>
+      ${acts ? `<div class="acts">${acts}</div>` : ""}
     </div>
-    <div class="btns">${links}${video}</div>
+    ${s.detail ? `<a class="more" href="stay/${s.no}/">숙소 자세히 보기</a>` : ""}
   </article>`;
 }
 
-function render() {
+function rows() {
   const q = $("#q").value.trim().toLowerCase();
-  let rows = DATA.stays.slice().sort((a, b) => b.no - a.no);
-  if (feel !== "전체") rows = rows.filter((s) => s.feel === feel);
-  if (q) {
-    rows = /^\d+$/.test(q)
-      ? rows.filter((s) => String(s.no) === q)
-      : rows.filter((s) => [s.hook, s.name, s.region, s.feel, ...(s.tags || [])].join(" ").toLowerCase().includes(q));
-  }
-  $("#count").textContent = `숙소 ${rows.length}곳`;
-  $("#list").innerHTML = rows.length ? rows.map(card).join("") : `<p class="empty">찾는 숙소가 없어요. 번호를 다시 확인해 주세요.</p>`;
-  if (/^\d+$/.test(q) && rows[0]) $("#n" + rows[0].no)?.classList.add("hit");
+  let r = DATA.stays.slice().sort((a, b) => ($("#sort").value === "old" ? a.no - b.no : b.no - a.no));
+  if (feel !== "전체") r = r.filter((s) => s.feel === feel);
+  if (q) r = /^\d+$/.test(q) ? r.filter((s) => String(s.no) === q)
+    : r.filter((s) => [s.hook, s.name, s.region, s.feel, ...(s.tags || [])].join(" ").toLowerCase().includes(q));
+  return r;
+}
+
+function render() {
+  const r = rows();
+  const q = $("#q").value.trim();
+  if (!r.length) { $("#list").innerHTML = `<p class="empty">찾는 숙소가 없어요. 번호를 다시 확인해 주세요.</p>`; return; }
+  $("#list").innerHTML = view === "album"
+    ? `<div class="album">${r.map((s) => `<a href="${s.detail ? `stay/${s.no}/` : `#${s.no}`}" data-no="${s.no}">${thumb(s, "")}<b>${s.no}</b></a>`).join("")}</div>`
+    : r.map(card).join("");
+  if (/^\d+$/.test(q)) $("#n" + q)?.classList.add("hit");
 }
 
 function chips() {
-  const counts = {};
-  DATA.stays.forEach((s) => s.feel && (counts[s.feel] = (counts[s.feel] || 0) + 1));
-  const feels = ["전체", ...Object.keys(counts).sort((a, b) => counts[b] - counts[a])];
-  $("#chips").innerHTML = feels.map((f) =>
-    `<button class="chip" aria-pressed="${f === feel}" data-f="${esc(f)}">${f === "전체" ? "전체" : (FEEL_ICON[f] || "✈️") + " " + esc(f)}<small>${f === "전체" ? DATA.stays.length : counts[f]}</small></button>`
-  ).join("");
+  const c = {};
+  DATA.stays.forEach((s) => s.feel && (c[s.feel] = (c[s.feel] || 0) + 1));
+  const list = ["전체", ...Object.keys(c).sort((a, b) => c[b] - c[a])];
+  $("#chips").innerHTML = list.map((f) =>
+    `<button class="chip" aria-pressed="${f === feel}" data-f="${esc(f)}">${f === "전체" ? "전체" : esc(f)}<small>${f === "전체" ? DATA.stays.length : c[f]}</small></button>`).join("");
 }
 
-function coupons() {
-  $("#coupons").innerHTML = (DATA.coupons || []).map((c) =>
-    `<a class="coupon" href="${esc(c.url)}" target="_blank" rel="sponsored noopener"><b>🎟️</b><span>${esc(c.title)}</span><span>›</span></a>`
-  ).join("");
+function extras() {
+  $("#extra").innerHTML = (DATA.coupons || []).filter((c) => isReal(c.url)).map((c) =>
+    `<a class="tile" href="${esc(c.url)}" target="_blank" rel="sponsored noopener"><span class="ic" style="background:#fdf0dc;color:#c07f3e">🎟️</span><b>${esc(c.title)}</b><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></a>`).join("");
 }
 
-$("#chips").addEventListener("click", (e) => {
-  const b = e.target.closest(".chip");
-  if (!b) return;
-  feel = b.dataset.f;
-  chips(); render();
-});
+$("#chips").addEventListener("click", (e) => { const b = e.target.closest(".chip"); if (!b) return; feel = b.dataset.f; chips(); render(); });
 $("#q").addEventListener("input", render);
+$("#sort").addEventListener("change", render);
+$("#vList").addEventListener("click", () => { view = "list"; $("#vList").setAttribute("aria-pressed", "true"); $("#vAlbum").setAttribute("aria-pressed", "false"); render(); });
+$("#vAlbum").addEventListener("click", () => { view = "album"; $("#vAlbum").setAttribute("aria-pressed", "true"); $("#vList").setAttribute("aria-pressed", "false"); render(); });
+$("#list").addEventListener("click", (e) => {
+  const a = e.target.closest(".album a[href^='#']"); if (!a) return;
+  e.preventDefault(); $("#q").value = a.dataset.no; view = "list";
+  $("#vList").setAttribute("aria-pressed", "true"); $("#vAlbum").setAttribute("aria-pressed", "false"); render();
+  $("#n" + a.dataset.no)?.scrollIntoView({ block: "center", behavior: "smooth" });
+});
+$("#copy").addEventListener("click", async () => { try { await navigator.clipboard.writeText(location.origin + location.pathname); toast("링크를 복사했어요"); } catch { toast(location.origin); } });
+$("#share").addEventListener("click", async () => {
+  const data = { title: "국내인데 해외각 숙소 모아보기", url: location.origin + location.pathname };
+  if (navigator.share) { try { await navigator.share(data); } catch {} } else { try { await navigator.clipboard.writeText(data.url); toast("링크를 복사했어요"); } catch {} }
+});
 
-fetch("stays.json", { cache: "no-store" })
-  .then((r) => r.json())
-  .then((d) => {
-    DATA = d;
-    coupons(); chips();
-    const m = location.hash.match(/^#(\d+)$/);   // e.g. /#12 opens item 12
-    if (m) $("#q").value = m[1];
-    render();
-    if (m) $("#n" + m[1])?.scrollIntoView({ block: "center" });
-  })
-  .catch(() => { $("#list").innerHTML = `<p class="empty">목록을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.</p>`; });
+fetch("stays.json", { cache: "no-store" }).then((r) => r.json()).then((d) => {
+  DATA = d; chips(); extras();
+  const m = location.hash.match(/^#(\d+)$/);
+  if (m) $("#q").value = m[1];
+  render();
+  if (m) setTimeout(() => $("#n" + m[1])?.scrollIntoView({ block: "center" }), 50);
+}).catch(() => { $("#list").innerHTML = `<p class="empty">목록을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.</p>`; });
 </script>
 </body>
 </html>
