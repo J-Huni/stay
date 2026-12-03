@@ -1,6 +1,11 @@
 {
   "updated": "2026-12-03",
-  "coupons": [],
+  "coupons": [
+    {
+      "title": "숙소 할인 쿠폰팩 받기",
+      "url": "https://3ha.in/r/1001774"
+    }
+  ],
   "stays": [
     {
       "no": 1,
