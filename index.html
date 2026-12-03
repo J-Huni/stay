@@ -132,7 +132,7 @@
 </style>
 </head>
 <body>
-<div class="notice">이 페이지의 숙소 링크는 세시간전·쿠팡 파트너스 활동의 일환인 제휴 링크로, 예약·구매 시 일정 수수료를 받을 수 있어요.</div>
+<div class="notice">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>숙소 예약 링크는 세시간전 제휴 링크로, 예약 시 일정 수수료를 받을 수 있어요.</div>
 
 <header class="hero">
   <img src="profile.png" alt="국내인데 해외각">
@@ -173,7 +173,7 @@ function isNew(d) {
 }
 
 function card(s) {
-  const links = (s.links || []).map((l, i) =>
+  const links = (s.links || []).filter((l) => /^https?:\/\//.test(l.url || "")).map((l, i) =>
     `<a class="btn${i ? " alt" : ""}" href="${esc(l.url)}" target="_blank" rel="sponsored noopener" data-no="${s.no}" data-dest="${esc(l.label)}">${esc(BTN[l.label] || "숙소 예약하기")}</a>`
   ).join("");
   const video = s.video ? `<a class="btn video" href="${esc(s.video)}" target="_blank" rel="noopener">▶ 영상</a>` : "";
